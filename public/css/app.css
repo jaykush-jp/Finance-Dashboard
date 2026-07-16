@@ -766,28 +766,53 @@ table.data tbody tr:hover {
 @media (max-width: 991px) {
     .sidebar {
         position: fixed;
-        z-index: 200;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1200;
         transform: translateX(-100%);
+        pointer-events: auto;
     }
 
     .sidebar.open {
         transform: translateX(0);
     }
 
+    .sidebar .nav-link,
+    .sidebar a,
+    .sidebar button {
+        pointer-events: auto !important;
+        position: relative;
+        z-index: 1201;
+    }
+
+    .sidebar .nav-link i,
+    .sidebar .nav-link span {
+        pointer-events: none;
+    }
+
     .menu-toggle {
         display: grid;
     }
 
-    .overlay {
+    /* .overlay {
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, .4);
-        z-index: 150;
+        z-index: 1100;
         display: none;
-    }
+        pointer-events: none;
+    } */
 
     .overlay.show {
         display: block;
+        pointer-events: auto;
+    }
+
+    /* Keep decorative background from ever intercepting taps */
+    .bg-decor {
+        pointer-events: none !important;
+        z-index: 0 !important;
     }
 }
 

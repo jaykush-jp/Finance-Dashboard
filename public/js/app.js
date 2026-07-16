@@ -12,14 +12,14 @@
 
     function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
-        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) { }
         const icon = document.querySelector('#themeToggle i');
         if (icon) icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
     }
 
     function initTheme() {
         let theme = 'light';
-        try { theme = localStorage.getItem(THEME_KEY) || root.getAttribute('data-theme') || 'light'; } catch (e) {}
+        try { theme = localStorage.getItem(THEME_KEY) || root.getAttribute('data-theme') || 'light'; } catch (e) { }
         applyTheme(theme);
     }
 
@@ -40,6 +40,11 @@
             document.querySelector('.overlay')?.classList.toggle('show');
         }
         if (e.target.closest('.overlay')) {
+            document.querySelector('.sidebar')?.classList.remove('open');
+            document.querySelector('.overlay')?.classList.remove('show');
+        }
+        const navLink = e.target.closest('.sidebar .nav-link');
+        if (navLink && window.innerWidth <= 991) {
             document.querySelector('.sidebar')?.classList.remove('open');
             document.querySelector('.overlay')?.classList.remove('show');
         }
@@ -66,7 +71,7 @@
 
         const res = await fetch(url, opts);
         let data = {};
-        try { data = await res.json(); } catch (e) {}
+        try { data = await res.json(); } catch (e) { }
         if (!res.ok) {
             const err = new Error(data.message || 'Request failed');
             err.status = res.status;
