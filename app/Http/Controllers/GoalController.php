@@ -11,7 +11,7 @@ class GoalController extends Controller
     public function index(Request $request): View
     {
         return view('goals.index', [
-            'goals' => Goal::forUser($request->user()->id)->latest()->get(),
+            'goals' => Goal::forUser($request->user()->dataOwnerId())->latest()->get(),
         ]);
     }
 
@@ -25,7 +25,7 @@ class GoalController extends Controller
             'deadline'      => ['nullable', 'date'],
             'color'         => ['nullable', 'string', 'max:16'],
         ]);
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->dataOwnerId();
 
         $goal = Goal::create($data);
 
@@ -36,7 +36,7 @@ class GoalController extends Controller
 
     public function update(Request $request, Goal $goal)
     {
-        abort_unless((int) $goal->user_id === (int) $request->user()->id, 403);
+        abort_unless((int) $goal->user_id === (int) $request->user()->dataOwnerId(), 403);
 
         $data = $request->validate([
             'saved_amount'  => ['required', 'numeric', 'min:0'],
@@ -52,7 +52,7 @@ class GoalController extends Controller
 
     public function destroy(Request $request, Goal $goal)
     {
-        abort_unless((int) $goal->user_id === (int) $request->user()->id, 403);
+        abort_unless((int) $goal->user_id === (int) $request->user()->dataOwnerId(), 403);
         $goal->delete();
 
         return $request->expectsJson()

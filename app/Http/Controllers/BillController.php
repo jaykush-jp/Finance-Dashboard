@@ -15,7 +15,7 @@ class BillController extends Controller
 
     public function index(Request $request): View
     {
-        $userId = $request->user()->id;
+        $userId = $request->user()->dataOwnerId();
         $type   = $request->query('type', 'bill');
 
         return view('bills.index', [
@@ -38,7 +38,7 @@ class BillController extends Controller
             'reminder_days'   => ['nullable', 'integer', 'min:0', 'max:60'],
             'auto_pay'        => ['nullable', 'boolean'],
         ]);
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->dataOwnerId();
 
         $bill = Bill::create($data);
 
@@ -49,7 +49,7 @@ class BillController extends Controller
 
     public function markPaid(Request $request, Bill $bill)
     {
-        abort_unless((int) $bill->user_id === (int) $request->user()->id, 403);
+        abort_unless((int) $bill->user_id === (int) $request->user()->dataOwnerId(), 403);
         $bill->update(['is_paid' => true]);
 
         return $request->expectsJson()
@@ -59,7 +59,7 @@ class BillController extends Controller
 
     public function destroy(Request $request, Bill $bill)
     {
-        abort_unless((int) $bill->user_id === (int) $request->user()->id, 403);
+        abort_unless((int) $bill->user_id === (int) $request->user()->dataOwnerId(), 403);
         $bill->delete();
 
         return $request->expectsJson()

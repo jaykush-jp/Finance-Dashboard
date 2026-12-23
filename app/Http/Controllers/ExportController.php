@@ -17,7 +17,7 @@ class ExportController extends Controller
      */
     public function excel(Request $request): StreamedResponse
     {
-        $userId  = $request->user()->id;
+        $userId  = $request->user()->dataOwnerId();
         $filters = $request->only(['type', 'category_id', 'bank_account_id', 'from', 'to', 'search', 'month']);
         $rows    = $this->repo->allFiltered($userId, $filters);
 
@@ -55,7 +55,7 @@ class ExportController extends Controller
      */
     public function pdf(Request $request)
     {
-        $userId  = $request->user()->id;
+        $userId  = $request->user()->dataOwnerId();
         $filters = $request->only(['type', 'category_id', 'bank_account_id', 'from', 'to', 'search', 'month']);
         $rows    = $this->repo->allFiltered($userId, $filters);
 

@@ -20,7 +20,7 @@ class CashWalletController extends Controller
 
     public function index(Request $request): View
     {
-        $userId = $request->user()->id;
+        $userId = $request->user()->dataOwnerId();
         $cash   = $this->bankRepo->cashForUser($userId);
 
         // Auto-create a cash wallet if the user somehow doesn't have one.
@@ -63,7 +63,7 @@ class CashWalletController extends Controller
             'occurred_on' => ['required', 'date'],
         ]);
 
-        $userId = $request->user()->id;
+        $userId = $request->user()->dataOwnerId();
         $cash   = $this->bankRepo->cashForUser($userId);
 
         abort_unless($cash, 404, 'Cash wallet not found.');

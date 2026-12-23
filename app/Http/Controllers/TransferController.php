@@ -21,7 +21,7 @@ class TransferController extends Controller
 
     public function index(Request $request): View
     {
-        $userId = $request->user()->id;
+        $userId = $request->user()->dataOwnerId();
 
         return view('transfers.index', [
             'transfers' => Transfer::forUser($userId)->with(['fromAccount', 'toAccount'])->latest('occurred_on')->paginate(15),
@@ -32,7 +32,7 @@ class TransferController extends Controller
     public function store(TransferRequest $request): JsonResponse|RedirectResponse
     {
         $data = $request->validated();
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->dataOwnerId();
 
         $transfer = $this->service->create($data);
 

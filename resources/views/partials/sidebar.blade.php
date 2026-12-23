@@ -25,6 +25,9 @@
 
         <div class="nav-section">Account</div>
         <a href="{{ route('profile.edit') }}" class="nav-link {{ $r === 'profile.edit' ? 'active' : '' }}"><i class="bi bi-person"></i><span>Profile</span></a>
+        @if(auth()->user()->isPrimary())
+        <a href="{{ route('shared-access.index') }}" class="nav-link {{ str_starts_with($r ?? '', 'shared-access') ? 'active' : '' }}"><i class="bi bi-people"></i><span>Shared Access</span></a>
+        @endif
         <a href="{{ route('settings.index') }}" class="nav-link {{ str_starts_with($r ?? '', 'settings') ? 'active' : '' }}"><i class="bi bi-gear"></i><span>Settings</span></a>
     </nav>
 

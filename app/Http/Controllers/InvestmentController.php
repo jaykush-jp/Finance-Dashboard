@@ -10,7 +10,7 @@ class InvestmentController extends Controller
 {
     public function index(Request $request): View
     {
-        $investments = Investment::forUser($request->user()->id)->latest()->get();
+        $investments = Investment::forUser($request->user()->dataOwnerId())->latest()->get();
 
         return view('investments.index', [
             'investments' => $investments,
@@ -31,7 +31,7 @@ class InvestmentController extends Controller
             'purchased_on'    => ['nullable', 'date'],
             'notes'           => ['nullable', 'string', 'max:500'],
         ]);
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->dataOwnerId();
 
         $investment = Investment::create($data);
 
@@ -42,7 +42,7 @@ class InvestmentController extends Controller
 
     public function destroy(Request $request, Investment $investment)
     {
-        abort_unless((int) $investment->user_id === (int) $request->user()->id, 403);
+        abort_unless((int) $investment->user_id === (int) $request->user()->dataOwnerId(), 403);
         $investment->delete();
 
         return $request->expectsJson()

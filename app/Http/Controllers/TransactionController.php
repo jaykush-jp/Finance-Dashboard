@@ -24,7 +24,7 @@ class TransactionController extends Controller
 
     public function index(Request $request): View
     {
-        $userId = $request->user()->id;
+        $userId = $request->user()->dataOwnerId();
         $type   = $request->query('type'); // income | expense | null
 
         $filters = $request->only(['type', 'category_id', 'bank_account_id', 'from', 'to', 'search']);
@@ -41,7 +41,7 @@ class TransactionController extends Controller
     public function store(TransactionRequest $request): JsonResponse|RedirectResponse
     {
         $data = $request->validated();
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->dataOwnerId();
 
         if ($request->hasFile('attachment')) {
             $data['attachment'] = $request->file('attachment')->store('attachments', 'public');

@@ -28,7 +28,9 @@ class SettingsController extends Controller
 
     public function activity(Request $request): View
     {
-        $logs = Activity::where('causer_id', $request->user()->id)
+        // Show activity for everyone sharing this dataset (owner + members),
+        // so the household can see who did what.
+        $logs = Activity::whereIn('causer_id', $request->user()->householdUserIds())
             ->where('causer_type', get_class($request->user()))
             ->latest()->paginate(30);
 

@@ -14,7 +14,7 @@ class TransferRequest extends FormRequest
 
     public function rules(): array
     {
-        $userId = $this->user()->id;
+        $userId = $this->user()->dataOwnerId();
         $exists = fn () => Rule::exists('bank_accounts', 'id')->where('user_id', $userId);
 
         return [

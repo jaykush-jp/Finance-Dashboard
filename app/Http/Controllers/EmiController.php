@@ -15,7 +15,7 @@ class EmiController extends Controller
 
     public function index(Request $request): View
     {
-        $userId = $request->user()->id;
+        $userId = $request->user()->dataOwnerId();
 
         return view('emi.index', [
             'emis'  => Emi::forUser($userId)->with('bankAccount')->latest()->get(),
@@ -35,7 +35,7 @@ class EmiController extends Controller
             'paid_months'     => ['nullable', 'integer', 'min:0'],
             'next_due_date'   => ['nullable', 'date'],
         ]);
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->dataOwnerId();
 
         $emi = Emi::create($data);
 
@@ -46,7 +46,7 @@ class EmiController extends Controller
 
     public function destroy(Request $request, Emi $emi)
     {
-        abort_unless((int) $emi->user_id === (int) $request->user()->id, 403);
+        abort_unless((int) $emi->user_id === (int) $request->user()->dataOwnerId(), 403);
         $emi->delete();
 
         return $request->expectsJson()

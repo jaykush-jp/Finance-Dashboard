@@ -11,7 +11,7 @@ class DashboardController extends Controller
 {
     public function index(Request $request): View
     {
-        $service = DashboardService::for($request->user()->id);
+        $service = DashboardService::for($request->user()->dataOwnerId());
 
         return view('dashboard.index', [
             'cards'           => $service->cards(),
@@ -27,7 +27,7 @@ class DashboardController extends Controller
      */
     public function charts(Request $request): JsonResponse
     {
-        $service = DashboardService::for($request->user()->id);
+        $service = DashboardService::for($request->user()->dataOwnerId());
 
         return response()->json([
             'income_vs_expense' => $service->incomeVsExpense(),

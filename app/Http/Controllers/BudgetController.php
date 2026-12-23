@@ -13,7 +13,7 @@ class BudgetController extends Controller
 {
     public function index(Request $request): View
     {
-        $userId = $request->user()->id;
+        $userId = $request->user()->dataOwnerId();
         $month  = now()->format('Y-m');
         [$start, $end] = month_range();
 
@@ -42,7 +42,7 @@ class BudgetController extends Controller
             'period'          => ['required', 'in:weekly,monthly,yearly'],
             'alert_threshold' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->dataOwnerId();
         $data['month']   = now()->format('Y-m');
 
         $budget = Budget::create($data);

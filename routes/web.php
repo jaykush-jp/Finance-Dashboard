@@ -16,6 +16,7 @@ use App\Http\Controllers\GoalController;
 use App\Http\Controllers\InvestmentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\SharedAccessController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
@@ -118,4 +119,9 @@ Route::middleware('auth')->group(function () {
     Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
     Route::get('settings/activity', [SettingsController::class, 'activity'])->name('settings.activity');
+
+    // Shared access (joint finances) — primary account manages members
+    Route::get('shared-access', [SharedAccessController::class, 'index'])->name('shared-access.index');
+    Route::post('shared-access', [SharedAccessController::class, 'store'])->name('shared-access.store');
+    Route::delete('shared-access/{member}', [SharedAccessController::class, 'destroy'])->name('shared-access.destroy');
 });

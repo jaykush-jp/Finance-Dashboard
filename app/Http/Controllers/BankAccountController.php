@@ -19,14 +19,14 @@ class BankAccountController extends Controller
     public function index(Request $request): View
     {
         return view('banks.index', [
-            'banks' => $this->repo->banksForUser($request->user()->id),
+            'banks' => $this->repo->banksForUser($request->user()->dataOwnerId()),
         ]);
     }
 
     public function store(BankAccountRequest $request): JsonResponse|RedirectResponse
     {
         $data = $request->validated();
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->dataOwnerId();
         $data['current_balance'] = $data['opening_balance'];
         $data['is_cash'] = ($data['account_type'] === BankAccount::TYPE_CASH);
         $data['status'] = $request->boolean('status', true);

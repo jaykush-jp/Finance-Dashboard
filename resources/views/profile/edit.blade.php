@@ -28,8 +28,9 @@
 
 {{-- Quick stats --}}
 @php
-    $accountsCount = $user->bankAccounts()->count();
-    $txCount = $user->transactions()->count();
+    $ownerId = $user->dataOwnerId();
+    $accountsCount = \App\Models\BankAccount::forUser($ownerId)->count();
+    $txCount = \App\Models\Transaction::forUser($ownerId)->count();
     $memberSince = $user->created_at?->format('M Y');
 @endphp
 <div class="stat-grid">
@@ -65,7 +66,6 @@
             <div class="panel-head"><h2 class="panel-title"><i class="bi bi-shield-lock"></i> Change password</h2></div>
             <form method="POST" action="{{ route('profile.password') }}">
                 @csrf @method('PUT')
-                <div class="mb-3"><label class="form-label">Current password</label><input type="password" name="current_password" class="form-control" required></div>
                 <div class="mb-3"><label class="form-label">New password</label><input type="password" name="password" class="form-control" required></div>
                 <div class="mb-3"><label class="form-label">Confirm new password</label><input type="password" name="password_confirmation" class="form-control" required></div>
                 <button class="btn-grad"><i class="bi bi-key"></i> Update password</button>

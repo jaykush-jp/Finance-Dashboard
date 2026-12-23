@@ -14,7 +14,7 @@ class TransactionRequest extends FormRequest
 
     public function rules(): array
     {
-        $userId = $this->user()->id;
+        $userId = $this->user()->dataOwnerId();
 
         return [
             'bank_account_id' => ['required', Rule::exists('bank_accounts', 'id')->where('user_id', $userId)],
