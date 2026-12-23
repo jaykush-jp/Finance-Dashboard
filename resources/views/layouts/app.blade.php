@@ -33,6 +33,11 @@
         </div>
     </div>
 
+    {{-- Quick-add floating button — one-tap daily entry on mobile --}}
+    <a href="{{ route('expense.index') }}" class="fab-add" data-fab-add title="Add transaction" aria-label="Add transaction">
+        <i class="bi bi-plus-lg"></i>
+    </a>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -40,6 +45,18 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('js/app.js') }}"></script>
+    <script>
+        // Quick-add FAB: open the transaction modal if this page has one,
+        // otherwise fall back to navigating to the Expense page (href).
+        document.querySelector('[data-fab-add]')?.addEventListener('click', function (e) {
+            var modal = document.getElementById('txModal');
+            if (modal && window.bootstrap) {
+                e.preventDefault();
+                if (typeof resetTxForm === 'function') resetTxForm();
+                bootstrap.Modal.getOrCreateInstance(modal).show();
+            }
+        });
+    </script>
     @stack('scripts')
 </body>
 </html>

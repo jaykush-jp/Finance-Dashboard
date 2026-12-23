@@ -16,12 +16,12 @@
         <tbody>
             @forelse($transfers as $t)
                 <tr data-row>
-                    <td>{{ $t->occurred_on->format('d M Y') }}</td>
-                    <td class="fw-bold">{{ $t->fromAccount->bank_name ?? '—' }}</td>
-                    <td class="fw-bold">{{ $t->toAccount->bank_name ?? '—' }}</td>
-                    <td class="fw-bold">{{ money($t->amount) }}</td>
-                    <td>{{ money($t->fee) }}</td>
-                    <td class="muted">{{ $t->description ?: '—' }}</td>
+                    <td data-label="Date">{{ $t->occurred_on->format('d M Y') }}</td>
+                    <td data-label="From" class="fw-bold">{{ $t->fromAccount->bank_name ?? '—' }}</td>
+                    <td data-label="To" class="fw-bold">{{ $t->toAccount->bank_name ?? '—' }}</td>
+                    <td data-label="Amount" class="fw-bold">{{ money($t->amount) }}</td>
+                    <td data-label="Fee">{{ money($t->fee) }}</td>
+                    <td data-label="Note" class="muted">{{ $t->description ?: '—' }}</td>
                     <td class="text-end"><button class="btn-soft" style="padding:6px 10px;color:var(--accent-red);border-color:rgba(239,68,68,.3);" data-delete-url="{{ route('transfers.destroy', $t) }}" data-delete-label="this transfer"><i class="bi bi-trash"></i></button></td>
                 </tr>
             @empty

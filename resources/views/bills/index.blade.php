@@ -21,12 +21,12 @@
         <tbody>
             @forelse($bills as $bill)
                 <tr data-row>
-                    <td class="fw-bold">{{ $bill->name }}</td>
-                    <td>{{ $bill->category ?: '—' }}</td>
-                    <td class="fw-bold">{{ money($bill->amount) }}</td>
-                    <td>{{ $bill->due_date->format('d M Y') }}</td>
-                    <td><span class="pill pill-blue">{{ ucfirst($bill->frequency) }}</span></td>
-                    <td>@if($bill->is_paid)<span class="pill pill-green">Paid</span>@else<span class="pill pill-amber">Pending</span>@endif</td>
+                    <td data-label="Name" class="fw-bold">{{ $bill->name }}</td>
+                    <td data-label="Category">{{ $bill->category ?: '—' }}</td>
+                    <td data-label="Amount" class="fw-bold">{{ money($bill->amount) }}</td>
+                    <td data-label="Due date">{{ $bill->due_date->format('d M Y') }}</td>
+                    <td data-label="Frequency"><span class="pill pill-blue">{{ ucfirst($bill->frequency) }}</span></td>
+                    <td data-label="Status">@if($bill->is_paid)<span class="pill pill-green">Paid</span>@else<span class="pill pill-amber">Pending</span>@endif</td>
                     <td class="text-end d-flex gap-2 justify-content-end">
                         @unless($bill->is_paid)
                             <form method="POST" action="{{ route('bills.paid', $bill) }}" data-ajax><button class="btn-soft" style="padding:6px 10px;color:var(--accent-green);border-color:rgba(16,185,129,.3);"><i class="bi bi-check-lg"></i></button></form>

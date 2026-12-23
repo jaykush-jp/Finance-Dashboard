@@ -38,10 +38,10 @@
         <tbody>
             @forelse($history as $t)
                 <tr>
-                    <td>{{ $t->occurred_on->format('d M Y') }}</td>
-                    <td class="fw-bold">{{ $t->description ?: '—' }}</td>
-                    <td>{{ $t->category->name ?? '—' }}</td>
-                    <td class="fw-bold {{ $t->type === 'income' ? 'trend-up' : 'trend-down' }}">{{ $t->type === 'income' ? '+' : '−' }}{{ money($t->amount) }}</td>
+                    <td data-label="Date">{{ $t->occurred_on->format('d M Y') }}</td>
+                    <td data-label="Description" class="fw-bold">{{ $t->description ?: '—' }}</td>
+                    <td data-label="Category">{{ $t->category->name ?? '—' }}</td>
+                    <td data-label="Amount" class="fw-bold {{ $t->type === 'income' ? 'trend-up' : 'trend-down' }}">{{ $t->type === 'income' ? '+' : '−' }}{{ money($t->amount) }}</td>
                 </tr>
             @empty
                 <tr><td colspan="4" class="text-center muted" style="padding:40px;">No cash movements yet.</td></tr>

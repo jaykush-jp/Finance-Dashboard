@@ -23,12 +23,12 @@
         <tbody>
             @forelse($investments as $inv)
                 <tr data-row>
-                    <td class="fw-bold">{{ $inv->name }}</td>
-                    <td><span class="pill pill-blue">{{ ucwords(str_replace('_',' ',$inv->type)) }}</span></td>
-                    <td>{{ money($inv->invested_amount) }}</td>
-                    <td class="fw-bold">{{ money($inv->current_value) }}</td>
-                    <td class="fw-bold {{ $inv->profit_loss >= 0 ? 'trend-up' : 'trend-down' }}">{{ money($inv->profit_loss) }}</td>
-                    <td class="{{ $inv->profit_loss >= 0 ? 'trend-up' : 'trend-down' }}">{{ $inv->return_percent }}%</td>
+                    <td data-label="Name" class="fw-bold">{{ $inv->name }}</td>
+                    <td data-label="Type"><span class="pill pill-blue">{{ ucwords(str_replace('_',' ',$inv->type)) }}</span></td>
+                    <td data-label="Invested">{{ money($inv->invested_amount) }}</td>
+                    <td data-label="Current" class="fw-bold">{{ money($inv->current_value) }}</td>
+                    <td data-label="P/L" class="fw-bold {{ $inv->profit_loss >= 0 ? 'trend-up' : 'trend-down' }}">{{ money($inv->profit_loss) }}</td>
+                    <td data-label="Return" class="{{ $inv->profit_loss >= 0 ? 'trend-up' : 'trend-down' }}">{{ $inv->return_percent }}%</td>
                     <td class="text-end"><button class="btn-soft" style="padding:6px 10px;color:var(--accent-red);border-color:rgba(239,68,68,.3);" data-delete-url="{{ route('investments.destroy', $inv) }}" data-delete-label="{{ $inv->name }}"><i class="bi bi-trash"></i></button></td>
                 </tr>
             @empty

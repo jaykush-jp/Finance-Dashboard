@@ -1012,3 +1012,145 @@ table.data tbody tr:hover {
     background: #1e293b !important;
     color: #e2e8f0;
 }
+
+/* ============================================================
+   MOBILE RESPONSIVE — card tables, quick-add FAB, header polish
+   Tuned for mobile-first daily income/expense use.
+   ============================================================ */
+@media (max-width: 991px) {
+    /* Clip decorative off-screen blobs so the page never scrolls sideways */
+    html, body {
+        overflow-x: hidden;
+    }
+
+    /* Room above the floating add button so nothing is hidden behind it */
+    .content {
+        padding-bottom: 96px;
+    }
+
+    /* Page header: stack title above actions, let buttons share a row */
+    .page-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .page-head > .d-flex {
+        flex-wrap: wrap;
+    }
+    .page-head .btn-soft,
+    .page-head .btn-grad {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    /* ---- Data tables collapse into stacked cards ---- */
+    table.data thead {
+        display: none;
+    }
+    table.data,
+    table.data tbody,
+    table.data tr,
+    table.data td {
+        display: block;
+        width: 100%;
+    }
+    table.data tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 12px;
+        padding: 4px 2px;
+        background: var(--bg-soft);
+    }
+    table.data td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--border);
+        font-size: .92rem;
+        text-align: right;
+        white-space: normal !important;
+    }
+    table.data tr td:last-child {
+        border-bottom: none;
+    }
+    table.data td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: .72rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: var(--text-muted);
+        text-align: left;
+        flex: 0 0 auto;
+    }
+    /* Cells with no label (action buttons) take the full row, right-aligned */
+    table.data td:not([data-label]) {
+        justify-content: flex-end;
+    }
+    table.data td:not([data-label])::before {
+        display: none;
+    }
+    /* Empty-state row ("No transactions found") */
+    table.data td[colspan] {
+        justify-content: center;
+        text-align: center;
+    }
+    table.data td[colspan]::before {
+        display: none;
+    }
+    /* Slightly larger tap targets for row actions */
+    table.data td .btn-soft {
+        padding: 8px 12px !important;
+    }
+}
+
+/* ---- Floating quick-add button (one-tap daily entry) ---- */
+.fab-add {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: #fff;
+    background: var(--gradient);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+    z-index: 1500;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.fab-add:hover,
+.fab-add:focus {
+    color: #fff;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .34);
+}
+.fab-add i {
+    pointer-events: none;
+}
+@media (max-width: 991px) {
+    .fab-add {
+        display: flex;
+    }
+}
+
+/* Modal: comfortable, centered width on phones */
+@media (max-width: 575.98px) {
+    .modal-dialog {
+        margin: .5rem auto;
+        max-width: calc(100% - 1rem);
+    }
+    .modal-body {
+        max-height: 72vh;
+        overflow-y: auto;
+    }
+}

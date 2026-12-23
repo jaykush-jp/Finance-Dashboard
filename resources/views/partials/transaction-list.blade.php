@@ -66,12 +66,12 @@
         <tbody>
             @forelse($transactions as $t)
                 <tr data-row>
-                    <td>{{ $t->occurred_on->format('d M Y') }}</td>
-                    <td class="fw-bold">{{ $t->description ?: '—' }}</td>
-                    <td>@if($t->category)<span class="pill" style="background:{{ $t->category->color }}22;color:{{ $t->category->color }};">{{ $t->category->name }}</span>@else <span class="muted">—</span> @endif</td>
-                    <td>{{ $t->bankAccount->bank_name ?? '—' }}</td>
-                    @if(!$pageType)<td><span class="pill {{ $t->type === 'income' ? 'pill-green' : 'pill-red' }}">{{ ucfirst($t->type) }}</span></td>@endif
-                    <td class="fw-bold {{ $t->type === 'income' ? 'trend-up' : 'trend-down' }}">{{ $t->type === 'income' ? '+' : '−' }}{{ money($t->amount) }}</td>
+                    <td data-label="Date">{{ $t->occurred_on->format('d M Y') }}</td>
+                    <td data-label="Description" class="fw-bold">{{ $t->description ?: '—' }}</td>
+                    <td data-label="Category">@if($t->category)<span class="pill" style="background:{{ $t->category->color }}22;color:{{ $t->category->color }};">{{ $t->category->name }}</span>@else <span class="muted">—</span> @endif</td>
+                    <td data-label="Account">{{ $t->bankAccount->bank_name ?? '—' }}</td>
+                    @if(!$pageType)<td data-label="Type"><span class="pill {{ $t->type === 'income' ? 'pill-green' : 'pill-red' }}">{{ ucfirst($t->type) }}</span></td>@endif
+                    <td data-label="Amount" class="fw-bold {{ $t->type === 'income' ? 'trend-up' : 'trend-down' }}">{{ $t->type === 'income' ? '+' : '−' }}{{ money($t->amount) }}</td>
                     <td class="text-end" style="white-space:nowrap;">
                         @php
                             $editData = [
