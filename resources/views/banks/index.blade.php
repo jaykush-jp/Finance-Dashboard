@@ -28,7 +28,13 @@
     @forelse($banks as $bank)
         <div class="card-glass stat-card" data-row>
             <div class="d-flex justify-between align-center mb-3">
-                <div class="stat-icon" style="margin-bottom:0;background:{{ $bank->color }};"><i class="bi bi-bank2"></i></div>
+                <div class="stat-icon" style="margin-bottom:0;background:{{ $bank->color }};overflow:hidden;">
+                    @if($bank->logo_url)
+                        <img src="{{ $bank->logo_url }}" alt="{{ $bank->bank_name }}" style="width:100%;height:100%;object-fit:cover;">
+                    @else
+                        <i class="bi bi-bank2"></i>
+                    @endif
+                </div>
                 <div class="d-flex gap-2">
                     <span class="pill {{ $bank->status ? 'pill-green' : 'pill-red' }}">{{ $bank->status ? 'Active' : 'Inactive' }}</span>
                 </div>
