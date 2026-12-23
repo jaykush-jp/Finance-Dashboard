@@ -22,15 +22,15 @@ class DemoDataSeeder extends Seeder
         $user = User::firstOrCreate(
             ['email' => 'demo@finance.test'],
             [
-                'name' => 'Demo User',
-                'password' => Hash::make('password'),
+                'name'              => 'Demo User',
+                'password'          => Hash::make('password'),
                 'email_verified_at' => now(),
-                'currency' => 'INR',
-                'timezone' => 'Asia/Kolkata',
+                'currency'          => 'INR',
+                'timezone'          => 'Asia/Kolkata',
             ]
         );
 
-        if (!$user->hasRole('user')) {
+        if (! $user->hasRole('user')) {
             $user->assignRole('user');
         }
 
@@ -43,34 +43,34 @@ class DemoDataSeeder extends Seeder
         $hdfc = $user->bankAccounts()->firstOrCreate(
             ['bank_name' => 'HDFC Bank'],
             [
-                'account_holder' => 'Demo User',
-                'account_number' => '50100123456789',
-                'ifsc' => 'HDFC0001234',
+                'account_holder'  => 'Demo User',
+                'account_number'  => '50100123456789',
+                'ifsc'            => 'HDFC0001234',
                 'opening_balance' => 125000,
                 'current_balance' => 125000,
-                'account_type' => 'savings',
-                'color' => '#3b82f6',
-                'status' => true,
+                'account_type'    => 'savings',
+                'color'           => '#3b82f6',
+                'status'          => true,
             ]
         );
 
         $icici = $user->bankAccounts()->firstOrCreate(
             ['bank_name' => 'ICICI Salary'],
             [
-                'account_holder' => 'Demo User',
-                'account_number' => '00112345678',
-                'ifsc' => 'ICIC0000112',
+                'account_holder'  => 'Demo User',
+                'account_number'  => '00112345678',
+                'ifsc'            => 'ICIC0000112',
                 'opening_balance' => 48000,
                 'current_balance' => 48000,
-                'account_type' => 'salary',
-                'color' => '#f97316',
-                'status' => true,
+                'account_type'    => 'salary',
+                'color'           => '#f97316',
+                'status'          => true,
             ]
         );
 
         $service = app(TransactionService::class);
 
-        $incomeCats = Category::forUser($user->id)->income()->pluck('id', 'name');
+        $incomeCats  = Category::forUser($user->id)->income()->pluck('id', 'name');
         $expenseCats = Category::forUser($user->id)->expense()->pluck('id', 'name');
 
         // Only generate transactions once.
@@ -80,25 +80,20 @@ class DemoDataSeeder extends Seeder
                 $date = now()->copy()->subMonths($m);
 
                 $service->create([
-                    'user_id' => $user->id,
+                    'user_id'         => $user->id,
                     'bank_account_id' => $icici->id,
-                    'category_id' => $incomeCats['Salary'] ?? null,
-                    'type' => 'income',
-                    'amount' => 85000,
-                    'description' => 'Monthly salary',
-                    'occurred_on' => $date->copy()->startOfMonth()->addDays(1)->format('Y-m-d'),
-                    'source' => 'manual',
+                    'category_id'     => $incomeCats['Salary'] ?? null,
+                    'type'            => 'income',
+                    'amount'          => 85000,
+                    'description'     => 'Monthly salary',
+                    'occurred_on'     => $date->copy()->startOfMonth()->addDays(1)->format('Y-m-d'),
+                    'source'          => 'manual',
                 ]);
 
                 $expenses = [
-                    ['Rent', 22000],
-                    ['Food', rand(6000, 9000)],
-                    ['Electricity', rand(1200, 2600)],
-                    ['Internet', 999],
-                    ['Shopping', rand(2000, 7000)],
-                    ['Travel', rand(1500, 4000)],
-                    ['Entertainment', rand(500, 2500)],
-                    ['Medical', rand(0, 3000)],
+                    ['Rent', 22000], ['Food', rand(6000, 9000)], ['Electricity', rand(1200, 2600)],
+                    ['Internet', 999], ['Shopping', rand(2000, 7000)], ['Travel', rand(1500, 4000)],
+                    ['Entertainment', rand(500, 2500)], ['Medical', rand(0, 3000)],
                 ];
 
                 foreach ($expenses as [$cat, $amt]) {
@@ -106,14 +101,14 @@ class DemoDataSeeder extends Seeder
                         continue;
                     }
                     $service->create([
-                        'user_id' => $user->id,
+                        'user_id'         => $user->id,
                         'bank_account_id' => $hdfc->id,
-                        'category_id' => $expenseCats[$cat] ?? null,
-                        'type' => 'expense',
-                        'amount' => $amt,
-                        'description' => $cat . ' expense',
-                        'occurred_on' => $date->copy()->startOfMonth()->addDays(rand(3, 26))->format('Y-m-d'),
-                        'source' => 'manual',
+                        'category_id'     => $expenseCats[$cat] ?? null,
+                        'type'            => 'expense',
+                        'amount'          => $amt,
+                        'description'     => $cat.' expense',
+                        'occurred_on'     => $date->copy()->startOfMonth()->addDays(rand(3, 26))->format('Y-m-d'),
+                        'source'          => 'manual',
                     ]);
                 }
             }
